@@ -1,0 +1,75 @@
+<html lang="en"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>The Cozy Cookbook
+- Recipes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">    <style>
+        .font-pacifico { font-family: 'Pacifico', cursive; }    </style></head><body>    <div class="min-h-screen bg-gray-50">
+        <!-
+- Header -->
+        <header class="w-full bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-3 cursor-pointer">                    <div class="w-10 h-10 flex items-center justify-center bg-orange-500 rounded-full">                        <i class="ri-restaurant-2-fill text-white text-xl"></i>
+                    </div>                    <span class="font-pacifico text-2xl text-gray-800">THE COZY COOKBOOK</span>                </a>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-500 font-medium cursor-pointer">Home</a>                    <a href="recipes.html" class="text-orange-500 font-medium cursor-pointer">Recipes</a>                    <a href="contact.html" class="text-gray-700 hover:text-orange-500 font-medium cursor-pointer">Contact</a>
+                </nav>            </div>        </header>        <div class="max-w-7xl mx-auto px-4 py-8">            <!-
+- Page Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Recipe Collection</h1>                <p class="text-xl text-gray-600 max-w-2xl mx-auto">                    Discover delicious recipes for every occasion, weather, and celebration                </p>            </div>
+            <!-
+- Search Bar -->
+            <div class="mb-8">                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">                            <i class="ri-search-line text-gray-400 text-xl"></i>                        </div>
+                        <input                            type="text"
+                            placeholder="Search recipes, ingredients, or cuisines..."                            id="searchInput"
+                            class="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-2xl                                   focus:border-orange-500 focus:outline-none transition-colors duration-200
+                                   bg-white shadow-sm"                        />                    </div>
+                                        <div class="mt-4 flex flex-wrap gap-2 justify-center">                        <span class="text-sm text-gray-600">Popular searches:</span>                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full                                      transition-colors duration-200 cursor-pointer whitespace-nowrap" onclick="searchRecipe('pasta')">                            pasta                        </button>
+                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full                                      transition-colors duration-200 cursor-pointer whitespace-nowrap" onclick="searchRecipe('soup')">
+                            soup
+                        </button>                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full
+                                      transition-colors duration-200 cursor-pointer whitespace-nowrap" onclick="searchRecipe('dessert')">                            dessert                        </button>
+                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full
+                                      transition-colors duration-200 cursor-pointer whitespace-nowrap" onclick="searchRecipe('vegetarian')">                            vegetarian                        </button>
+                        <button class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-full                                      transition-colors duration-200 cursor-pointer whitespace-nowrap" onclick="searchRecipe('quick meals')">
+                            quick meals                        </button>
+                    </div>                </div>            </div>
+            <!-
+- Category Tabs -->
+            <div class="mb-8">                <div class="flex flex-wrap gap-2 justify-center">                    <button onclick="filterCategory('all')" id="cat-all"                        class="px-6 py-3 rounded-full font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer
+                               flex items-center space-x-2 bg-orange-500 text-white shadow-lg">                        <i class="ri-restaurant-fill text-lg"></i>                        <span>All Recipes</span>                    </button>
+                    <button onclick="filterCategory('festivals')" id="cat-festivals"                        class="px-6 py-3 rounded-full font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer                               flex items-center space-x-2 bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-200">                        <i class="ri-calendar-event-fill text-lg"></i>                        <span>Festivals</span>                    </button>
+                    <button onclick="filterCategory('holidays')" id="cat-holidays"                        class="px-6 py-3 rounded-full font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer                               flex items-center space-x-2 bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-200">                        <i class="ri-gift-fill text-lg"></i>                        <span>Holidays</span>                    </button>
+                    <button onclick="filterCategory('rainy')" id="cat-rainy"                        class="px-6 py-3 rounded-full font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer                               flex items-center space-x-2 bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-200">                        <i class="ri-cloudy-fill text-lg"></i>
+                        <span>Rainy Days</span>                    </button>
+                    <button onclick="filterCategory('sunny')" id="cat-sunny"                        class="px-6 py-3 rounded-full font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer                               flex items-center space-x-2 bg-white text-gray-700 hover:bg-gray-50 border-2 border-gray-200">                        <i class="ri-sun-fill text-lg"></i>
+                        <span>Sunny Days</span>
+                    </button>                </div>
+            </div>
+            <!-
+- Recipe Grid -->
+            <div id="recipeGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-
+- Recipe cards will be inserted here by JavaScript -->
+            </div>            <div id="noResults" class="col-span-full text-center py-12 hidden">
+                <div class="w-24 h-24 mx-auto mb-6 bg-gray-200 rounded-full flex items-center justify-center">                    <i class="ri-search-line text-4xl text-gray-400"></i>                </div>                <h3 class="text-2xl font-semibold text-gray-700 mb-2">No recipes found</h3>
+                <p class="text-gray-500">Try adjusting your search or browse different categories</p>
+            </div>        </div>        <!-
+- Footer -->
+        <footer class="bg-gray-900 text-white py-12 mt-16">
+            <div class="max-w-7xl mx-auto px-4 text-center">                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-8 h-8 flex items-center justify-center bg-orange-500 rounded-full">                        <i class="ri-restaurant-2-fill text-white"></i>
+                    </div>                    <span class="font-pacifico text-xl">THE COZY COOKBOOK</span>                </div>
+                <p class="text-gray-400">Making every meal a memorable experience</p>            </div>        </footer>    </div>
+    <script>        const featuredRecipes = [
+            {                id: '1',
+                title: 'Creamy Mushroom Risotto',
+                description: 'Rich and creamy risotto perfect for cozy evenings',                image: 'https://readdy.ai/api/search-image?query=Creamy mushroom risotto in elegant white bowl with fresh herbs parmesan cheese and truffle oil drizzle on rustic wooden table with warm lighting professional food photography&width=400&height=300&seq=2&orientation=landscape',                cookTime: '35 mins',
+                difficulty: 'Medium',
+                category: 'rainy',
+                tags: ['Italian', 'Vegetarian', 'Comfort Food']
+            },            {
+                id: '2',
+                title: 'Fresh Summer Gazpacho',                description: 'Refreshing cold soup perfect for hot summer days',                image: 'https://readdy.ai/api/search-image?query=Fresh gazpacho soup in glass bowl with colorful vegetables tomatoes cucumber peppers garnish olive oil drizzle bright summer lighting clean white background&width=400&height=300&seq=3&orientation=landscape',
+                cookTime: '15 mins',                difficulty: 'Easy',
